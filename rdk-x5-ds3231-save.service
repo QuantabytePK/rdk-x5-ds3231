@@ -1,0 +1,7 @@
+[Unit]
+Description=Save the network time to the DS3231
+After=time-sync.target rdk-x5-ds3231.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/rdk-x5-ds3231 save

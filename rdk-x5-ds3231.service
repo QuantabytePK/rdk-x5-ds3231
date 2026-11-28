@@ -1,0 +1,14 @@
+[Unit]
+Description=DS3231 battery clock (set the time at boot, save it at shutdown)
+DefaultDependencies=no
+After=sysinit.target
+Before=time-sync.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/rdk-x5-ds3231 start
+ExecStop=/usr/local/sbin/rdk-x5-ds3231 save
+
+[Install]
+WantedBy=multi-user.target
